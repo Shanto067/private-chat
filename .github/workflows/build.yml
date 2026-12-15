@@ -23,12 +23,13 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Prepare www folder and Build Capacitor
+      - name: Prepare www and Setup Capacitor
         run: |
           mkdir -p www
           cp index.html firebase-messaging-sw.js www/
           npm install
           npx cap add android
+          cp google-services.json android/app/google-services.json
           npx cap sync android
 
       - name: Build Debug APK and Release AAB
