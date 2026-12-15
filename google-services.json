@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "827958385912",
+    "firebase_url": "https://our-private-chat-a2862-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "our-private-chat-a2862",
+    "storage_bucket": "our-private-chat-a2862.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:827958385912:android:4d18e69beed1ceb9e0ef0d",
+        "android_client_info": {
+          "package_name": "com.shanto.privatechat"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "827958385912-q0sdr988tfuh5pqevbg8e9vn4husuoj6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAjEMPP3831yzrwHqhMw6Nc4k6jl4yqIf8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "827958385912-q0sdr988tfuh5pqevbg8e9vn4husuoj6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
