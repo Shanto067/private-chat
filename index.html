@@ -1066,7 +1066,6 @@ function subscribeMessages() {
 
     messageCache = snap.docs.map((d) => ({ id: d.id, ...d.data(), _pending: d.metadata.hasPendingWrites }));
 
-    // নতুন মেসেজ এলে অ্যাপের ভেতরে ও ব্যাকগ্রাউন্ডে জানান
     if (firstSnapshotDone && !loadingOlder) {
       let arrived = 0;
       let latestArrived = null;
@@ -1090,17 +1089,21 @@ function subscribeMessages() {
     firstSnapshotDone = true;
 
     $("loadMoreWrap").hidden = snap.size < currentLimit;
-    renderMessages();
-    if (activeTab === "album") renderAlbum();
-    renderHome();
+    
+    // Fast rendering using requestAnimationFrame to prevent UI lag
+    requestAnimationFrame(() => {
+      renderMessages();
+      if (activeTab === "album") renderAlbum();
+      renderHome();
 
-    if (loadingOlder) {
-      msgsEl.scrollTop = prevTop + (msgsEl.scrollHeight - prevHeight);
-      loadingOlder = false;
-    } else if (wasNearBottom) {
-      msgsEl.scrollTop = msgsEl.scrollHeight;
-    }
-    updateScrollBtn();
+      if (loadingOlder) {
+        msgsEl.scrollTop = prevTop + (msgsEl.scrollHeight - prevHeight);
+        loadingOlder = false;
+      } else if (wasNearBottom) {
+        msgsEl.scrollTop = msgsEl.scrollHeight;
+      }
+      updateScrollBtn();
+    });
 
     acknowledgeDeliveryAndSeen();
     purgeOwnExpiredMessages();
@@ -1823,40 +1826,37 @@ function renderMessages() {
   msgEls.forEach((v, id) => { if (!keep.has(id)) { v.el.remove(); msgEls.delete(id); } });
   mediaCache.forEach((v, key) => { if (!keep.has(key.split(":")[0])) mediaCache.delete(key); });
 
-  let prev = null;
-  visible.forEach((m) => {
-    const sig = msgSignature(m, otherUid);
-    let entry = msgEls.get(m.id);
-    if (!entry || entry.sig !== sig) {
-      // চলমান অডিও থাকলে নতুন এলিমেন্টে বসানোর পর আবার চালু করার জন্য অবস্থা মনে রাখি
-      const oldAudio = entry?.el.querySelector("audio");
-      const wasPlaying = oldAudio && !oldAudio.paused;
-      const el = buildMessageEl(m, otherUid);
-      if (entry) entry.el.replaceWith(el);
-      entry = { sig, el };
-      msgEls.set(m.id, entry);
-      if (wasPlaying) el.querySelector("audio")?.play?.().catch(() => {});
-    }
-    const el = entry.el;
-    const expectedPos = prev ? prev.nextSibling : box.firstChild;
-    if (el.parentNode !== box || expectedPos !== el) box.insertBefore(el, expectedPos);
-    prev = el;
-  });
-
+  // Use DocumentFragment for blazing fast batch DOM insertion
+  const fragment = document.createDocumentFragment();
   let lastKey = "";
+
   visible.forEach((m) => {
     const ms = tsMillis(m.createdAt);
     const d = new Date(Number.isFinite(ms) ? ms : Date.now());
     const key = d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate();
-    if (key === lastKey) return;
-    lastKey = key;
-    const el = msgEls.get(m.id)?.el;
-    if (!el) return;
-    const sep = document.createElement("div");
-    sep.className = "datesep";
-    sep.textContent = dayLabel(d);
-    box.insertBefore(sep, el);
+    if (key !== lastKey) {
+      lastKey = key;
+      const sep = document.createElement("div");
+      sep.className = "datesep";
+      sep.textContent = dayLabel(d);
+      fragment.append(sep);
+    }
+
+    const sig = msgSignature(m, otherUid);
+    let entry = msgEls.get(m.id);
+    if (!entry || entry.sig !== sig) {
+      const oldAudio = entry?.el.querySelector("audio");
+      const wasPlaying = oldAudio && !oldAudio.paused;
+      const el = buildMessageEl(m, otherUid);
+      entry = { sig, el };
+      msgEls.set(m.id, entry);
+      if (wasPlaying) el.querySelector("audio")?.play?.().catch(() => {});
+    }
+    fragment.append(entry.el);
   });
+
+  box.innerHTML = "";
+  box.append(fragment);
 }
 
 function openViewer(src) {
