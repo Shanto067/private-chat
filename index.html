@@ -260,6 +260,7 @@ textarea.field{min-height:120px;resize:vertical}
 
 <div id="app">
   <header>
+    <button type="button" class="iconbtn" id="chatBackBtn" title="পেছনে যান" aria-label="পেছনে যান">←</button>
     <span class="dot" id="partnerDot" title="পার্টনার স্ট্যাটাস"></span>
     <h2 id="headTitle">আমাদের ছোট্ট জগৎ ❤️</h2>
     <button type="button" class="iconbtn" id="audioCallBtn" title="অডিও কল" aria-label="অডিও কল">📞</button>
@@ -1742,6 +1743,24 @@ window.addEventListener("popstate", (e) => {
   const t = e.state?.tab;
   if (t && me) setTab(t, false);
 });
+
+// অ্যান্ড্রয়েড হার্ডওয়্যার ব্যাক বা ব্যাক বাটন ক্লিক হ্যান্ডেল
+window.addEventListener("popstate", (e) => {
+  if (!e.state || !e.state.tab) {
+    if (activeTab !== "home") {
+      e.preventDefault();
+      setTab("home");
+      try { history.pushState({ tab: "home" }, ""); } catch {}
+    }
+  }
+});
+// ব্যাক বাটন ক্লিক লিসেনার
+const chatBackBtn = $("chatBackBtn");
+if (chatBackBtn) {
+  chatBackBtn.onclick = () => {
+    setTab("home");
+  };
+}
 
 $("cancelreply").onclick = () => { replyTo = null; $("replybar").style.display = "none"; };
 function cancelEditMode() { editingMsg = null; $("editbar").style.display = "none"; }
