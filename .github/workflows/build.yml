@@ -32,6 +32,10 @@ jobs:
           cp google-services.json android/app/google-services.json
           npx cap sync android
 
+      - name: Add Android Permissions
+        run: |
+          python3 -c 'p="android/app/src/main/AndroidManifest.xml"; s=open(p).read(); perms="<uses-permission android:name=\"android.permission.POST_NOTIFICATIONS\" />\n    <uses-permission android:name=\"android.permission.CAMERA\" />\n    <uses-permission android:name=\"android.permission.RECORD_AUDIO\" />\n    <uses-permission android:name=\"android.permission.MODIFY_AUDIO_SETTINGS\" />\n    "; open(p,"w").write(s.replace("<application", perms+"<application", 1))'
+
       - name: Build Debug APK and Release AAB
         run: |
           cd android
