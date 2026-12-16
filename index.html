@@ -376,6 +376,7 @@ textarea.field{min-height:120px;resize:vertical}
       <button type="button" class="btn sm secondary" id="cancelUpload">বাতিল</button>
     </div>
     <div id="emojiBar" hidden></div>
+    <div id="quickSentenceBar" style="display:flex;gap:4px;flex-wrap:wrap;padding:4px 10px;background:var(--card);border-top:1px solid var(--line);flex-shrink:0;"></div>
 
     <form id="sendform">
       <button type="button" class="iconbtn" id="photo" title="ছবি পাঠান" aria-label="ছবি পাঠান">📷</button>
@@ -1349,6 +1350,7 @@ $("msgs").addEventListener("scroll", updateScrollBtn, { passive: true });
 $("scrollDownBtn").onclick = () => { const b = $("msgs"); b.scrollTo({ top: b.scrollHeight, behavior: "smooth" }); };
 
 const EMOJIS = ["😀", "😂", "🥰", "😍", "😘", "😭", "😅", "😎", "🤗", "🙏", "👍", "❤️", "💕", "🔥", "🎉", "🌹", "☕", "🌙"];
+const QUICK_SENTENCES = ["কত সময় লাগবে হলে জানিও", "একটু পরে কথা বলছি", "আমি আসছি", "সাথেই আছি ❤️"];
 EMOJIS.forEach((em) => {
   const b = document.createElement("button");
   b.type = "button"; b.textContent = em; b.setAttribute("aria-label", em);
@@ -1362,6 +1364,21 @@ EMOJIS.forEach((em) => {
     try { i.setSelectionRange(pos, pos); } catch {}
   };
   $("emojiBar").append(b);
+});
+QUICK_SENTENCES.forEach((txt) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "btn sm secondary"; b.textContent = txt;
+  b.style.borderRadius = "12px";
+  b.onclick = async () => {
+    $("message").value = "";
+    await clearTypingPresence();
+    try {
+      await addMessage({ text: txt });
+      const box = $("msgs");
+      box.scrollTop = box.scrollHeight;
+    } catch (err) { console.error(err); showToast("মেসেজ পাঠানো যায়নি।", "error"); }
+  };
+  $("quickSentenceBar").append(b);
 });
 $("emojiBtn").onclick = () => { $("emojiBar").hidden = !$("emojiBar").hidden; };
 
