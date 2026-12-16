@@ -3412,8 +3412,9 @@ function runPubUserSearch(showAllIfEmpty = false) {
   matches.slice(0, 12).forEach((u) => {
     const row = document.createElement("div");
     row.className = "dm-item";
-    row.innerHTML = `<div class="avatar" style="width:40px;height:40px;font-size:18px">${u.emoji || "🙂"}</div><div class="mid"><b></b><small></small></div><button type="button" class="btn sm">চ্যাট</button>`;
+    row.innerHTML = `<div class="avatar" style="width:40px;height:40px;font-size:18px"></div><div class="mid"><b></b><small></small></div><button type="button" class="btn sm">চ্যাট</button>`;
     row.querySelector("b").textContent = u.name || u.phone || "ইউজার";
+    row.querySelector(".avatar").textContent = String(u.emoji || "🙂").slice(0, 8);
     row.querySelector("small").textContent = u.phone || "";
     row.querySelector("button").onclick = () => { resEl.innerHTML = ""; $("pubSearchUser").value = ""; startDmWithUser(u.uid); };
     resEl.append(row);
