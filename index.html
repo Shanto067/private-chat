@@ -12,18 +12,18 @@
 <title>আমাদের ছোট্ট জগৎ</title>
 <style>
 :root{
-  --bg:#eef0f7;--card:#ffffff;--ink:#1d2140;--mute:#6f7596;--line:#dfe2ef;--them:#ffffff;--soft:#e4e7f4;
-  --accent:#d6336c;--accent2:#ff8e3c;--accent-dark:#b72759;--accent-soft:rgba(214,51,108,.12);
-  --danger:#d64545;--ok:#25946a;--warn:#c47f12;
-  --shadow:0 18px 40px -18px rgba(29,33,64,.28);--shadow-sm:0 1px 3px rgba(29,33,64,.1);
-  --sky1:#2b2f73;--sky2:#6b3b86;--sky3:#d6336c;
+  --bg:#f4f6fb;--card:#ffffff;--ink:#1a1d36;--mute:#646a91;--line:#e3e7f3;--them:#ffffff;--soft:#edf0f8;
+  --accent:#f03e6f;--accent2:#ff8a3d;--accent-dark:#d9245a;--accent-soft:rgba(240,62,111,.14);
+  --danger:#e63946;--ok:#2a9d8f;--warn:#f4a261;
+  --shadow:0 20px 45px -15px rgba(26,29,54,.15);--shadow-sm:0 2px 6px rgba(26,29,54,.06);
+  --sky1:#1e224f;--sky2:#522d73;--sky3:#f03e6f;
   --font:"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-display:"Tiro Bangla","Noto Serif Bengali",Georgia,serif;
 }
 :root[data-theme="night"]{
-  --bg:#0f1226;--card:#181c38;--ink:#eceefb;--mute:#9298bd;--line:#272c52;--them:#20254a;--soft:#20254a;
-  --shadow:0 18px 40px -18px rgba(0,0,0,.7);--shadow-sm:0 1px 3px rgba(0,0,0,.4);
-  --sky1:#141a4d;--sky2:#3b2a6b;--sky3:#a42a5c;
+  --bg:#0b0e1e;--card:#141832;--ink:#f0f2fc;--mute:#8b93be;--line:#22284c;--them:#1c2242;--soft:#1c2242;
+  --shadow:0 20px 45px -15px rgba(0,0,0,.8);--shadow-sm:0 2px 6px rgba(0,0,0,.5);
+  --sky1:#101438;--sky2:#2f1e4f;--sky3:#701d3f;
 }
 :root[data-accent="ocean"]{--accent:#2478d4;--accent2:#22c1c3;--accent-dark:#1b5fa8;--accent-soft:rgba(36,120,212,.14);--sky3:#1f8fb8}
 :root[data-accent="forest"]{--accent:#2a9d6b;--accent2:#a3c42b;--accent-dark:#1f7a52;--accent-soft:rgba(42,157,107,.14);--sky3:#2a8f6a}
@@ -41,7 +41,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 /* ---------- লগইন ---------- */
 #login{min-height:100%;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(170deg,var(--sky1),var(--sky2) 60%,var(--sky3))}
-.box{background:var(--card);padding:30px 24px;border-radius:30px;width:100%;max-width:390px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.box{background:var(--card);padding:36px 28px;border-radius:32px;width:100%;max-width:410px;box-shadow:var(--shadow);border:1px solid var(--line)}
 .box h1{margin:0 0 6px;font-family:var(--font-display);font-weight:400;font-size:28px;line-height:1.25}
 .box p{color:var(--mute);font-size:14px;margin:0 0 18px}
 .auth-tabs{display:flex;gap:4px;margin-bottom:16px;background:var(--bg);padding:4px;border-radius:16px}
@@ -77,7 +77,7 @@ header .iconbtn:hover{background:rgba(255,255,255,.28)}
 #offlineBanner{background:var(--warn);color:#fff;font-size:12px;text-align:center;padding:6px 12px;font-weight:600}
 #incomingCallBar{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#1e3a5f;color:#fff;font-size:13px}
 
-nav{display:flex;gap:2px;padding:6px 6px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+nav{display:flex;gap:4px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex-shrink:0;box-shadow:0 -10px 30px rgba(0,0,0,.04)}
 nav::-webkit-scrollbar{display:none}
 nav button{flex:1 0 auto;min-width:54px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 6px;border-radius:14px;color:var(--mute);font-size:11px;font-weight:600;position:relative;white-space:nowrap;transition:background .15s,color .15s}
 nav button i{font-style:normal;font-size:20px;line-height:1.1}
@@ -89,18 +89,17 @@ nav button.active{color:var(--accent);background:var(--accent-soft)}
 #chat{padding:0;overflow:hidden}
 
 /* ---------- হোম ---------- */
-.hero{position:relative;border-radius:30px 30px 30px 8px;padding:26px 22px 22px;color:#fff;overflow:hidden;margin-bottom:14px;flex-shrink:0;
+.hero{position:relative;border-radius:28px;padding:32px 24px;color:#fff;overflow:hidden;margin-bottom:14px;flex-shrink:0;
+  box-shadow:0 15px 35px -10px rgba(240,62,111,.35);
   background:
-    radial-gradient(circle at 18% 22%,rgba(255,255,255,.9) 0 1px,transparent 2px),
-    radial-gradient(circle at 72% 14%,rgba(255,255,255,.8) 0 1.2px,transparent 2.4px),
-    radial-gradient(circle at 88% 46%,rgba(255,255,255,.7) 0 1px,transparent 2px),
-    radial-gradient(circle at 40% 8%,rgba(255,255,255,.7) 0 1px,transparent 2px),
-    radial-gradient(circle at 58% 34%,rgba(255,255,255,.6) 0 .8px,transparent 1.8px),
-    linear-gradient(165deg,var(--sky1),var(--sky2) 55%,var(--sky3))}
+    radial-gradient(circle at 20% 20%,rgba(255,255,255,.8) 0 1.5px,transparent 2px),
+    radial-gradient(circle at 80% 20%,rgba(255,255,255,.6) 0 1px,transparent 2px),
+    radial-gradient(circle at 50% 80%,rgba(255,255,255,.7) 0 1.2px,transparent 2px),
+    linear-gradient(135deg,var(--sky1),var(--sky2) 60%,var(--sky3))}
 .hero::after{content:"";position:absolute;right:-30px;bottom:-60px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,var(--accent2),transparent 68%);opacity:.75}
 .hero-greet{font-family:var(--font-display);font-size:27px;line-height:1.3;position:relative;z-index:1}
 .hero-sub{font-size:14px;opacity:.88;margin-top:4px;position:relative;z-index:1}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px;flex-shrink:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:14px;flex-shrink:0;box-shadow:var(--shadow-sm)}
 .card h3{margin:0 0 10px;font-size:16px}
 .chatrow{display:flex;gap:12px;align-items:center;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;cursor:pointer;margin-bottom:12px;flex-shrink:0;box-shadow:var(--shadow-sm)}
 .chatrow .mid{flex:1;min-width:0}.chatrow b{display:block}
