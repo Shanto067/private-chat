@@ -35,7 +35,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);padding:0;lin
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 button:disabled{opacity:.5;cursor:not-allowed}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button:active{transform:scale(.96)}
 [hidden]{display:none !important}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
 
@@ -65,14 +65,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 /* ---------- কাঠামো ---------- */
 #app{height:100%;height:100dvh;display:none;flex-direction:column;max-width:760px;margin:auto;background:var(--bg);position:relative}
-header{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;background:linear-gradient(120deg,var(--sky1),var(--sky2) 55%,var(--sky3));color:#fff}
-header h2{flex:1;font-family:var(--font-display);font-weight:400;font-size:19px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
+header h2{flex:1;font-family:var(--font-display);font-weight:600;font-size:18px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
 .dot{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.45);flex-shrink:0}
 .dot.online{background:#5ef0a8;box-shadow:0 0 0 4px rgba(94,240,168,.28)}
 .iconbtn{width:38px;height:38px;border-radius:50%;background:var(--soft);font-size:17px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s}
 .iconbtn:hover{background:var(--line)}
-header .iconbtn{background:rgba(255,255,255,.16);color:#fff}
-header .iconbtn:hover{background:rgba(255,255,255,.28)}
+header .iconbtn{background:transparent;color:var(--ink)}
+header .iconbtn:hover{background:var(--soft)}
 #subline{font-size:12px;color:var(--mute);padding:5px 16px;background:var(--card);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 #offlineBanner{background:var(--warn);color:#fff;font-size:12px;text-align:center;padding:6px 12px;font-weight:600}
 #incomingCallBar{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#1e3a5f;color:#fff;font-size:13px}
@@ -89,14 +89,7 @@ nav button.active{color:var(--accent);background:var(--accent-soft)}
 #chat{padding:0;overflow:hidden}
 
 /* ---------- হোম ---------- */
-.hero{position:relative;border-radius:30px 30px 30px 8px;padding:26px 22px 22px;color:#fff;overflow:hidden;margin-bottom:14px;flex-shrink:0;
-  background:
-    radial-gradient(circle at 18% 22%,rgba(255,255,255,.9) 0 1px,transparent 2px),
-    radial-gradient(circle at 72% 14%,rgba(255,255,255,.8) 0 1.2px,transparent 2.4px),
-    radial-gradient(circle at 88% 46%,rgba(255,255,255,.7) 0 1px,transparent 2px),
-    radial-gradient(circle at 40% 8%,rgba(255,255,255,.7) 0 1px,transparent 2px),
-    radial-gradient(circle at 58% 34%,rgba(255,255,255,.6) 0 .8px,transparent 1.8px),
-    linear-gradient(165deg,var(--sky1),var(--sky2) 55%,var(--sky3))}
+.hero{position:relative;border-radius:24px;padding:24px;color:#fff;overflow:hidden;margin-bottom:16px;flex-shrink:0;background:linear-gradient(135deg,var(--accent),var(--accent2))}
 .hero::after{content:"";position:absolute;right:-30px;bottom:-60px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,var(--accent2),transparent 68%);opacity:.75}
 .hero-greet{font-family:var(--font-display);font-size:27px;line-height:1.3;position:relative;z-index:1}
 .hero-sub{font-size:14px;opacity:.88;margin-top:4px;position:relative;z-index:1}
