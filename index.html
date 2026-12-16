@@ -3031,17 +3031,19 @@ $("agentRunBtn").onclick = async () => {
   const instruction = $("agentInstruction").value.trim();
   if (!instruction) { showToast("কী পরিবর্তন করতে হবে তা লিখুন।", "error"); return; }
   $("agentRunBtn").disabled = true;
-  $("agentResult").textContent = "⏳ AI কোড পড়ছে, যাচাই করছে এবং GitHub-এ Commit করছে…";
+  $("agentResult").textContent = "⏳ AI Agent কোড এনালাইজ করছে, নির্ভুল প্যাচ তৈরি করছে এবং GitHub-এ অটো-কমিট করছে…";
   try {
     const res = await callWorker("/agent", "POST", { instruction });
     $("agentInstruction").value = "";
-    $("agentResult").textContent = `✅ ${res.summary}
-Commit: ${res.commitSha || "done"} (${res.patchesApplied}টি পরিবর্তন)
-এখন GitHub Actions-এ APK বিল্ড হচ্ছে।`;
-    showToast("GitHub-এ সফলভাবে Commit হয়েছে!", "ok");
+    $("agentResult").textContent = `🚀 সফলভাবে আপডেট সম্পন্ন হয়েছে!
+সারসংক্ষেপ: ${res.summary}
+Commit SHA: ${res.commitSha || "N/A"}
+প্রয়োগকৃত পরিবর্তন: ${res.patchesApplied || 0}টি
+এখন ব্যাকগ্রাউন্ডে APK বিল্ড চলছে।`;
+    showToast("সফলভাবে আপডেট ও কমিট করা হয়েছে!", "ok");
   } catch (err) {
-    $("agentResult").textContent = "❌ " + err.message;
-    showToast("Agent ব্যর্থ হয়েছে", "error");
+    $("agentResult").textContent = "❌ আপডেট ব্যর্থ: " + (err.message || "অজানা ত্রুটি");
+    showToast("Agent আপডেট করতে পারেনি", "error");
   } finally {
     $("agentRunBtn").disabled = false;
   }
