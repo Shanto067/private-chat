@@ -419,6 +419,18 @@ textarea.field{min-height:120px;resize:vertical}
     </div>
   </section>
 
+  <section class="panel" id="game">
+    <div class="card">
+      <h3>স্মৃতি মেমোরি গেম 🎮</h3>
+      <p class="muted" style="margin-top:0">একই কার্ড মিলিয়ে জুটি তৈরি করুন!</p>
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <span>স্কোর: <b id="gameScore">০</b></span>
+        <button type="button" class="btn sm" id="restartGame">নতুন খেলা</button>
+      </div>
+      <div id="gameGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px;margin:auto"></div>
+    </div>
+  </section>
+
   <section class="panel" id="days">
     <div class="card">
       <h3>বিশেষ দিন 🎉</h3>
@@ -573,6 +585,7 @@ textarea.field{min-height:120px;resize:vertical}
     <button type="button" data-tab="ai"><i>🤖</i><span>AI</span></button>
     <button type="button" data-tab="album"><i>🖼️</i><span>অ্যালবাম</span></button>
     <button type="button" data-tab="notes"><i>📝</i><span>নোট</span></button>
+    <button type="button" data-tab="game"><i>🎮</i><span>গেম</span></button>
     <button type="button" data-tab="days"><i>🎂</i><span>বিশেষ দিন</span></button>
     <button type="button" data-tab="mood"><i>☁️</i><span>মুড</span></button>
     <button type="button" data-tab="profile"><i>👤</i><span>প্রোফাইল</span></button>
@@ -740,6 +753,96 @@ let partnerMarker = null;
 let locData = {};
 let geminiHistory = [];
 let lastWatchUrl = "";
+
+/* ===================== মিনি গেম ===================== */
+const GAME_EMOJIS = ["❤️", "🌹", "🍫", "🧸", "💍", "💌"];
+let gameCards = [];
+let firstCard = null;
+let secondCard = null;
+let lockBoard = false;
+let matchCount = 0;
+let gameScoreVal = 0;
+
+function initGame() {
+  const grid = $("gameGrid");
+  if (!grid) return;
+  grid.innerHTML = "";
+  gameScoreVal = 0;
+  matchCount = 0;
+  $("gameScore").textContent = bn(gameScoreVal);
+  firstCard = null;
+  secondCard = null;
+  lockBoard = false;
+
+  const deck = [...GAME_EMOJIS, ...GAME_EMOJIS]
+    .sort(() => Math.random() - 0.5)
+    .map((emoji, index) => ({ id: index, emoji, matched: false, flipped: false }));
+  gameCards = deck;
+
+  gameCards.forEach((card) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "card-tile";
+    btn.style.aspectRatio = "1";
+    btn.style.fontSize = "28px";
+    btn.style.background = "var(--soft)";
+    btn.style.borderRadius = "14px";
+    btn.style.border = "1px solid var(--line)";
+    btn.style.cursor = "pointer";
+    btn.textContent = "❓";
+    btn.onclick = () => flipCard(card, btn);
+    card.element = btn;
+    grid.append(btn);
+  });
+}
+
+function flipCard(card, btn) {
+  if (lockBoard || card.flipped || card.matched) return;
+  card.flipped = true;
+  btn.textContent = card.emoji;
+  btn.style.background = "var(--card)";
+
+  if (!firstCard) {
+    firstCard = { card, btn };
+    return;
+  }
+  secondCard = { card, btn };
+  checkMatch();
+}
+
+function checkMatch() {
+  const isMatch = firstCard.card.emoji === secondCard.card.emoji;
+  if (isMatch) {
+    firstCard.card.matched = true;
+    secondCard.card.matched = true;
+    matchCount++;
+    gameScoreVal += 10;
+    $("gameScore").textContent = bn(gameScoreVal);
+    resetTurn();
+    if (matchCount === GAME_EMOJIS.length) {
+      showToast("অভিনন্দন! আপনি সব জুটি মিলিয়েছেন! 🎉", "ok");
+    }
+  } else {
+    lockBoard = true;
+    setTimeout(() => {
+      firstCard.card.flipped = false;
+      firstCard.btn.textContent = "❓";
+      firstCard.btn.style.background = "var(--soft)";
+      secondCard.card.flipped = false;
+      secondCard.btn.textContent = "❓";
+      secondCard.btn.style.background = "var(--soft)";
+      resetTurn();
+    }, 900);
+  }
+}
+
+function resetTurn() {
+  firstCard = null;
+  secondCard = null;
+  lockBoard = false;
+}
+
+$("restartGame").onclick = initGame;
 
 function isConfigPlaceholder() {
   return firebaseConfig.apiKey.includes("YOUR_") || firebaseConfig.projectId.includes("YOUR_") ||
@@ -960,6 +1063,7 @@ function setTab(tab, push = true) {
   document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === tab));
   if (push && changed) { try { history.pushState({ tab }, ""); } catch {} }
   if (tab === "album") renderAlbum();
+  if (tab === "game") initGame();
   if (tab === "location") { renderLocationUI(); setTimeout(() => { try { leafletMap?.invalidateSize(); } catch {} }, 120); }
   if (tab === "profile") refreshPushStatus();
   if (tab === "chat") {
