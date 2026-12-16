@@ -249,16 +249,18 @@ textarea.field{min-height:120px;resize:vertical}
     </form>
     <p class="sep">অথবা</p>
     <div class="altlogin">
-      <button type="button" class="btn alt full" id="googleBtn">Google দিয়ে লগইন</button>
-      <input class="field" id="phoneNo" type="tel" placeholder="মোবাইল নম্বর (+8801XXXXXXXXX)" autocomplete="tel">
-      <button type="button" class="btn alt full" id="sendOtp">মোবাইলে কোড পাঠান</button>
+      <button type="button" class="btn alt full" id="googleBtn">Google দিয়ে লগইন</button>
+      <input class="field" id="phoneNo" type="tel" placeholder="ফোন নম্বর (যেমন 01XXXXXXXXX)" autocomplete="tel">
+      <button type="button" class="btn alt full" id="sendOtp">OTP পাঠান</button>
       <div id="otpBox" hidden>
-        <input class="field" id="otpCode" type="text" inputmode="numeric" placeholder="৬ অঙ্কের কোড">
-        <button type="button" class="btn full" id="verifyOtp">কোড যাচাই করুন</button>
+        <input class="field" id="otpCode" type="text" inputmode="numeric" placeholder="৬ সংখ্যার OTP">
+        <button type="button" class="btn full" id="verifyOtp">যাচাই করুন</button>
       </div>
       <div id="recaptcha"></div>
     </div>
-    <button type="button" class="linkbtn" id="resetPw">পাসওয়ার্ড ভুলে গেছি?</button>
+    <div style="margin-top:15px;text-align:center">
+        <button type="button" class="linkbtn" id="resetPw">পাসওয়ার্ড ভুলে গেছেন?</button>
+    </div>
     <div id="err" role="alert"></div>
     <div id="authSuccess"></div>
   </div>
@@ -276,9 +278,9 @@ textarea.field{min-height:120px;resize:vertical}
     <button type="button" class="iconbtn" id="logout" title="লগআউট" aria-label="লগআউট">⎋</button>
   </header>
   <div id="offlineBanner" hidden>ইন্টারনেট সংযোগ নেই — অফলাইন মোড (সংযোগ ফিরলে সিঙ্ক হবে)</div>
-  <div id="subline">
+  <div id="subline" style="font-size:11px;opacity:0.8">
     <span id="partnerStatus">সংযোগ যাচাই হচ্ছে…</span>
-    <span id="expiryHeaderHint" class="muted"></span>
+    <span id="expiryHeaderHint"></span>
   </div>
   <div id="incomingCallBar">
     <span id="incomingCallText">ইনকামিং কল আসছে…</span>
@@ -460,7 +462,6 @@ textarea.field{min-height:120px;resize:vertical}
         <button type="button" class="app-launch" id="openTiktokApp"><span>🎵</span>TikTok</button>
         <button type="button" class="app-launch" id="openFbApp"><span>📘</span>Facebook</button>
       </div>
-      <div class="muted">বাইরে খুললে ফোনের Back চাপলেই সরাসরি অ্যাপে ফিরে আসবেন।</div>
     </div>
     <div class="card">
       <h3>ইন-অ্যাপ প্লেয়ার ও Watch Together 🎬</h3>
@@ -540,11 +541,10 @@ textarea.field{min-height:120px;resize:vertical}
       </div>
     </div>
     <div class="card" id="adminWorkerCard" hidden>
-      <h3>🤖 AI ও পুশ সার্ভার (Worker URL)</h3>
-      <p class="muted">আপনার Cloudflare Worker URL-টি এখানে বসালে দুজনের ফোনেই Gemini, AI Agent ও ব্যাকগ্রাউন্ড পুশ কাজ করবে।</p>
-      <input class="field" id="workerUrlInput" type="url" placeholder="https://your-worker.workers.dev">
-      <input class="field" id="adminUidInput" placeholder="Admin UID (শুধু আপনার UID বা ফাঁকা রাখুন)">
-      <button type="button" class="btn" id="saveWorkerBtn">সার্ভার সেভ করুন</button>
+      <h3>🤖 সার্ভার সেটিংস</h3>
+      <input class="field" id="workerUrlInput" type="url" placeholder="Worker URL (https://...)">
+      <input class="field" id="adminUidInput" placeholder="Admin UID">
+      <button type="button" class="btn full" id="saveWorkerBtn">সেভ করুন</button>
     </div>
     <div class="card">
       <h3>চ্যাট ব্যাকআপ</h3>
