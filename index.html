@@ -317,10 +317,13 @@ textarea.field{min-height:120px;resize:vertical}
     </div>
 
     <div class="card pgrid" id="pushBox" hidden>
-      <h3>🔔 নোটিফিকেশন</h3>
-      <div id="pushStatus">যাচাই হচ্ছে…</div>
-      <button type="button" class="btn full" id="pushEnable">নোটিফিকেশন চালু করুন</button>
-      <button type="button" class="btn alt full" id="pushTest">টেস্ট নোটিফিকেশন পাঠান</button>
+      <h3>🔔 নোটিফিকেশন অপশন</h3>
+      <p class="muted" style="margin-top:0">পার্টনারের মেসেজ বা কল আসলে সঙ্গে সঙ্গে নোটিফিকেশন পেতে নিচের অপশনগুলো ব্যবহার করুন।</p>
+      <div id="pushStatus" style="padding:10px 14px;background:var(--soft);border-radius:14px;font-size:13px">যাচাই হচ্ছে…</div>
+      <div class="row" style="gap:8px">
+        <button type="button" class="btn" id="pushEnable" style="flex:1">নোটিফিকেশন চালু করুন</button>
+        <button type="button" class="btn alt" id="pushTest" style="flex:1">টেস্ট পাঠান</button>
+      </div>
     </div>
 
     <div class="card pgrid">
