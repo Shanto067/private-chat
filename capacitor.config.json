@@ -1,5 +1,9 @@
 {
   "appId": "com.shanto.privatechat",
-  "appName": "Private Chat",
-  "webDir": "www"
+  "appName": "আমাদের ছোট্ট জগৎ",
+  "webDir": "www",
+  "server": {
+    "url": "https://shanto067.github.io/private-chat/",
+    "cleartext": true
+  }
 }
