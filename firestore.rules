@@ -1,0 +1,91 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isCouple() {
+      return signedIn() && request.auth.uid in [
+        "DjE9B8j8IxTMxbudrmf9csaaFKr2",
+        "fGZwDvHzrZaa5pqiH0RRjdkFcAp2"
+      ];
+    }
+
+    // DM chat-এর সদস্য কি না (সাব-কালেকশনের জন্য)
+    function isDmMember(chatId) {
+      return signedIn() &&
+        request.auth.uid in get(/databases/$(database)/documents/dmChats/$(chatId)).data.members;
+    }
+
+    // ---------- কাপল চ্যাট (অপরিবর্তিত) ----------
+    match /chats/main {
+      allow read, write: if isCouple();
+    }
+    match /chats/main/{document=**} {
+      allow read, write: if isCouple();
+    }
+
+    // ---------- পাবলিক প্রোফাইল ----------
+    // সার্চের জন্য সব লগইন-করা ইউজার পড়তে পারে; লিখতে পারে শুধু নিজেরটা।
+    function validProfile() {
+      let d = request.resource.data;
+      return (!('uid' in d) || d.uid == request.auth.uid)
+        && (!('name' in d) || (d.name is string && d.name.size() <= 40))
+        && (!('about' in d) || (d.about is string && d.about.size() <= 140))
+        && (!('phone' in d) || (d.phone is string && d.phone.size() <= 25))
+        && (!('emoji' in d) || (d.emoji is string && d.emoji.size() <= 16));
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.auth.uid == uid && validProfile();
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    // ---------- ১-টু-১ DM ----------
+    // chatId অবশ্যই "ছোট-uid_বড়-uid" হতে হবে এবং members ঠিক সেই দুজন —
+    // নইলে কেউ অন্য দুজনের chatId আগে থেকে দখল করে তাদের মেসেজ পড়তে পারত।
+    match /dmChats/{chatId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+
+      allow create: if signedIn()
+        && request.resource.data.members is list
+        && request.resource.data.members.size() == 2
+        && request.auth.uid in request.resource.data.members
+        && request.resource.data.members[0] is string
+        && request.resource.data.members[1] is string
+        && request.resource.data.members[0] <= request.resource.data.members[1]
+        && chatId == request.resource.data.members[0] + '_' + request.resource.data.members[1];
+
+      // members বদলানো যাবে না (নইলে কেউ নিজে অন্যের চ্যাটে ঢুকে পড়তে বা অন্যকে ঢোকাতে পারত)
+      allow update: if signedIn()
+        && request.auth.uid in resource.data.members
+        && request.resource.data.members == resource.data.members;
+
+      allow delete: if signedIn() && request.auth.uid in resource.data.members;
+
+      match /messages/{msgId} {
+        allow read: if isDmMember(chatId);
+
+        // নিজের নামেই মেসেজ পাঠানো যাবে — অন্যের uid নকল করা যাবে না
+        allow create: if isDmMember(chatId)
+          && request.resource.data.uid == request.auth.uid;
+
+        // নিজের মেসেজ এডিট করা যাবে; অন্যের মেসেজে শুধু রিঅ্যাকশন ও delivered/seen বদলানো যাবে
+        allow update: if isDmMember(chatId)
+          && (resource.data.uid == request.auth.uid
+              || request.resource.data.diff(resource.data).affectedKeys()
+                   .hasOnly(['reactions', 'seenBy', 'deliveredBy']));
+
+        allow delete: if isDmMember(chatId);
+      }
+
+      // রুম মোডের অন্য সব সাব-কালেকশন (status, typing, call ইত্যাদি) — শুধু সদস্যরা
+      match /{coll}/{document=**} {
+        allow read, write: if coll != 'messages' && isDmMember(chatId);
+      }
+    }
+  }
+}
